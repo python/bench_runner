@@ -24,4 +24,4 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: python -m pip install ".[test]"
-      - uses: j178/prek-action@v3.1.0
+      - uses: j178/prek-action@v3.1.1
