@@ -27,7 +27,7 @@ dynamic = ["version"]
 
 [project.optional-dependencies]
 test = [
-    "filelock==4.2.9",
+    "filelock==4.2.11",
     "pyright==1.1.414",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
