@@ -20,10 +20,16 @@ These instructions are for Ubuntu 22.04.  If you want to benchmark on a differen
 
 ```bash session
 sudo apt install python3 build-essential ccache gdb lcov pkg-config \
-      libbz2-dev libffi-dev libgdbm-dev libgdbm-compat-dev liblzma-dev \
-      libncurses5-dev libreadline6-dev libsqlite3-dev libssl-dev \
-      lzma lzma-dev tk-dev uuid-dev zlib1g-dev linux-perf
+      libbz2-dev libffi-dev libgdbm-dev libgdbm-compat-dev libjpeg-dev \
+      liblzma-dev libncurses5-dev libreadline6-dev libsqlite3-dev libssl-dev \
+      libxml2-dev libxslt1-dev lzma lzma-dev tk-dev uuid-dev zlib1g-dev \
+      linux-perf
 ```
+
+(`libjpeg-dev`, `libxml2-dev`, and `libxslt1-dev` are needed when benchmark
+dependencies such as `pillow` and `lxml`—for example in `djangocms`—must build
+from source because no prebuilt wheel is available for the target Python
+version.)
 
 Install Python 3.11 or later with `pip` and `venv` support, and make sure `python`
 selects it on the runner service's `PATH`. Verify this with
@@ -65,8 +71,13 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 #### Install brew packages
 
 ```bash session
-brew install openssl@3 jq python coreutils ccache
+brew install openssl@3 jq python coreutils ccache jpeg-turbo
 ```
+
+(`jpeg-turbo` is symlinked into the Homebrew prefix, unlike the keg-only
+`jpeg` formula, and is needed when benchmark dependencies such as `pillow`
+must build from source because no prebuilt wheel is available for the target
+Python version.)
 
 An existing Python 3.11 or later installation is also supported. Make sure
 `python3 --version` selects a supported version as the account running the runner service.
