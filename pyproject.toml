@@ -27,11 +27,11 @@ dynamic = ["version"]
 
 [project.optional-dependencies]
 test = [
-    "filelock==4.2.11",
+    "filelock==4.6.2",
     "pyright==1.1.414",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "pytest-xdist==3.8.0",
+    "pytest-xdist==3.9.0",
 ]
 
 [tool.setuptools_scm]
